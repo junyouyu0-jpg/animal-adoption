@@ -1,0 +1,1274 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>中部地區動物認養</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+if (window.tailwind) tailwind.config = {
+  theme: { extend: {
+    colors: { teal2:'#17705a', tealdeep:'#0f5745', coral:'#e4572e', sunny:'#f4a259', cream:'#fff7ec' },
+    fontFamily: { sans: ['"Noto Sans TC"','system-ui','sans-serif'] }
+  } }
+};
+</script>
+<style>
+  :root{
+    --bg:#eef6f1; --surface:#ffffff; --surface-2:#e2f0e8;
+    --ink:#1e2b25; --muted:#5d6f65; --line:#cfe2d7;
+    --teal:#17705a; --teal-deep:#0f5745; --teal-soft:#dff0e7;
+    --coral:#e4572e; --coral-soft:#fde9e1; --sunny:#f4a259;
+    --amber:#9a5b13; --shadow:0 8px 26px rgba(15,87,69,.13);
+    --radius:20px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#101714; --surface:#1a2420; --surface-2:#22302a;
+      --ink:#e8f1ec; --muted:#a4b8ad; --line:#2e4038;
+      --teal:#3fae8c; --teal-deep:#7fd3b6; --teal-soft:#1d332b;
+      --coral:#ff8a5c; --coral-soft:#3a241b;
+      --amber:#e8b26a; --shadow:0 8px 26px rgba(0,0,0,.45);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Noto Sans TC",system-ui,-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;
+    line-height:1.6; -webkit-font-smoothing:antialiased;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  button,input{font:inherit}
+  button{cursor:pointer}
+  :focus-visible{outline:3px solid var(--coral); outline-offset:2px}
+  [hidden]{display:none !important}
+  #pets,#prep,#contact{scroll-margin-top:120px}
+
+  /* ---------- animations ---------- */
+  @keyframes floaty{0%,100%{transform:translateY(0) rotate(var(--r,0deg))}50%{transform:translateY(-14px) rotate(var(--r,0deg))}}
+  @keyframes fadeUp{from{opacity:0; transform:translateY(22px) scale(.98)}to{opacity:1; transform:none}}
+  @keyframes popIn{0%{opacity:0; transform:scale(.85) translateY(24px)}60%{transform:scale(1.03) translateY(-4px)}100%{opacity:1; transform:none}}
+  @keyframes wiggle{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(5deg)}}
+  @keyframes heartbeat{0%,100%{transform:scale(1)}25%{transform:scale(1.25)}45%{transform:scale(.95)}}
+  @keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+  @keyframes burstUp{0%{opacity:1; transform:translate(0,0) scale(.6) rotate(0deg)}100%{opacity:0; transform:translate(var(--dx),-150px) scale(1.25) rotate(var(--rot))}}
+  @keyframes bounceSoft{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+  @keyframes stepGlow{0%,100%{box-shadow:0 0 0 0 rgba(228,87,46,.45)}50%{box-shadow:0 0 0 12px rgba(228,87,46,0)}}
+  .view-enter > *{animation:fadeUp .55s cubic-bezier(.22,.9,.32,1) both}
+  .view-enter > *:nth-child(2){animation-delay:.07s}
+  .view-enter > *:nth-child(3){animation-delay:.14s}
+  .view-enter > *:nth-child(4){animation-delay:.21s}
+  @media (prefers-reduced-motion: reduce){
+    *,*::before,*::after{animation:none !important; transition:none !important; scroll-behavior:auto !important}
+  }
+
+  /* ---------- top nav ---------- */
+  .topnav{
+    position:sticky; top:0; z-index:40;
+    background:color-mix(in srgb,var(--surface) 92%,transparent);
+    backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px);
+    border-bottom:2px solid var(--line);
+  }
+  .topnav-inner{max-width:1120px; margin:0 auto; padding:9px 16px; display:flex; align-items:center; gap:10px}
+  .brand{display:flex; align-items:center; gap:8px; font-weight:900; font-size:17px; color:var(--teal-deep); text-decoration:none; white-space:nowrap}
+  .brand .paw-badge{
+    width:36px; height:36px; border-radius:12px; display:grid; place-items:center; color:#fff;
+    background:linear-gradient(140deg,var(--coral),var(--sunny));
+    animation:wiggle 3.2s ease-in-out infinite;
+  }
+  .nav-links{margin-left:auto; display:flex; gap:6px}
+  .nav-links a{
+    text-decoration:none; font-weight:900; font-size:15px; color:var(--ink);
+    padding:8px 16px; border-radius:999px; min-height:42px; display:inline-flex; align-items:center;
+    border:2px solid transparent; transition:all .18s ease; white-space:nowrap;
+  }
+  .nav-links a:hover{border-color:var(--teal); color:var(--teal-deep); transform:translateY(-2px)}
+  .nav-links a[aria-current="page"]{background:var(--teal); color:#fff; box-shadow:0 6px 16px rgba(23,112,90,.35)}
+  @media (max-width:560px){
+    .brand span.brand-text{display:none}
+    .nav-links a{padding:7px 12px; font-size:14px}
+  }
+
+  /* ---------- hero ---------- */
+  .hero{
+    background:linear-gradient(150deg,var(--teal-deep),var(--teal) 55%,#2a9273);
+    color:#fff; padding:38px 20px 34px; position:relative; overflow:hidden;
+  }
+  @media (prefers-color-scheme: dark){
+    .hero{background:linear-gradient(150deg,#0b3d30,#125c48 55%,#17705a)}
+  }
+  .hero .float-paw{position:absolute; opacity:.16; pointer-events:none; animation:floaty 5s ease-in-out infinite}
+  .hero-inner{max-width:1120px; margin:0 auto; position:relative}
+  .hero .where{margin:0 0 6px; font-weight:700; letter-spacing:.14em; font-size:14px; opacity:.92}
+  .hero h1{margin:0; font-size:clamp(30px,6.5vw,48px); font-weight:900; line-height:1.25}
+  .hero h1 .hl{color:#ffd9a8; display:inline-block; animation:bounceSoft 2.4s ease-in-out infinite}
+  .hero p.lead{margin:10px 0 0; font-size:clamp(15px,3.6vw,18px); opacity:.96; max-width:36em}
+  .hero-stats{display:flex; flex-wrap:wrap; gap:8px; margin-top:18px}
+  .hero-stats span{
+    background:rgba(255,255,255,.16); border:1px solid rgba(255,255,255,.35);
+    padding:5px 14px; border-radius:999px; font-weight:700; font-size:14px;
+  }
+  .hero-cta{display:flex; flex-wrap:wrap; gap:10px; margin-top:20px}
+  .hero-cta a{
+    text-decoration:none; font-weight:900; border-radius:999px; padding:11px 22px; min-height:48px;
+    display:inline-flex; align-items:center; gap:7px; transition:transform .18s ease;
+  }
+  .hero-cta a:hover{transform:translateY(-3px) scale(1.03)}
+  .hero-cta .cta-main{background:var(--coral); color:#fff; box-shadow:0 10px 22px rgba(0,0,0,.25)}
+  .hero-cta .cta-sub{background:#fff; color:var(--teal-deep)}
+  .paw-ribbon{background:var(--coral); color:#fff; overflow:hidden; padding:7px 0; font-weight:900; font-size:14px; letter-spacing:.06em}
+  .paw-ribbon .track{display:flex; width:max-content; animation:marquee 26s linear infinite}
+  .paw-ribbon .track span{padding-right:28px; white-space:nowrap}
+
+  /* ---------- controls ---------- */
+  .controls{
+    position:sticky; top:58px; z-index:20;
+    background:color-mix(in srgb,var(--bg) 88%,transparent);
+    backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .controls-inner{max-width:1120px; margin:0 auto; padding:12px 16px; display:flex; flex-wrap:wrap; gap:10px; align-items:center}
+  .seg{display:flex; background:var(--surface); border:1px solid var(--line); border-radius:999px; padding:4px; gap:2px}
+  .seg button{border:0; background:transparent; color:var(--muted); font-weight:700; padding:8px 16px; border-radius:999px; min-height:40px; white-space:nowrap; transition:all .15s ease}
+  .seg button[aria-pressed="true"]{background:var(--teal); color:#fff; transform:scale(1.04)}
+  .fav-toggle{
+    border:1px solid var(--line); background:var(--surface); color:var(--ink);
+    font-weight:700; padding:8px 16px; border-radius:999px; min-height:48px;
+    display:inline-flex; align-items:center; gap:7px; white-space:nowrap;
+  }
+  .fav-toggle .heart{color:var(--coral); font-size:17px; line-height:1; display:inline-block; animation:heartbeat 1.8s ease-in-out infinite}
+  .fav-toggle[aria-pressed="true"]{background:var(--coral-soft); border-color:var(--coral); color:var(--coral)}
+  .fav-count{background:var(--coral); color:#fff; border-radius:999px; min-width:22px; height:22px; padding:0 6px; font-size:13px; display:inline-grid; place-items:center; font-weight:900}
+  .search{flex:1 1 200px; position:relative; min-width:0}
+  .search svg{position:absolute; left:14px; top:50%; transform:translateY(-50%); color:var(--muted); pointer-events:none}
+  .search input{
+    width:100%; min-height:48px; border:2px solid var(--line); border-radius:999px;
+    background:var(--surface); color:var(--ink); padding:10px 16px 10px 42px; font-size:16px;
+    transition:border-color .15s ease, box-shadow .15s ease;
+  }
+  .search input:focus{border-color:var(--teal); box-shadow:0 0 0 4px var(--teal-soft); outline:none}
+  .search input::placeholder{color:var(--muted)}
+  @media (max-width:560px){
+    .controls{top:54px}
+    .controls-inner{gap:8px; padding:10px 12px}
+    .seg button{padding:7px 11px; font-size:14px}
+    .fav-toggle{padding:7px 12px; font-size:14px; min-height:44px}
+    .search{flex-basis:100%}
+  }
+
+  /* ---------- grid & cards ---------- */
+  main{max-width:1120px; margin:0 auto; padding:18px 16px 8px}
+  .result-line{margin:2px 2px 14px; color:var(--muted); font-size:14px; font-weight:500}
+  .result-line strong{color:var(--ink)}
+  .grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(248px,1fr)); gap:18px}
+  @media (max-width:560px){ .grid{grid-template-columns:1fr 1fr; gap:12px} }
+  @media (max-width:380px){ .grid{grid-template-columns:1fr} }
+  .card{
+    background:var(--surface); border:1px solid var(--line); border-radius:var(--radius);
+    overflow:hidden; box-shadow:var(--shadow); display:flex; flex-direction:column;
+    transition:transform .2s ease, box-shadow .2s ease;
+    animation:fadeUp .55s cubic-bezier(.22,.9,.32,1) both;
+  }
+  @media (hover:hover){
+    .card:hover{transform:translateY(-6px) rotate(-.6deg); box-shadow:0 18px 36px rgba(15,87,69,.22)}
+    .card:hover .photo img{transform:scale(1.09)}
+  }
+  .photo{position:relative; aspect-ratio:4/3; background:var(--surface-2); overflow:hidden}
+  .photo img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block; transition:transform .45s ease}
+  .photo .fallback{
+    position:absolute; inset:0; display:none; flex-direction:column;
+    align-items:center; justify-content:center; gap:6px; color:var(--teal);
+    background:
+      radial-gradient(circle at 18% 22%, var(--teal-soft) 0 26px, transparent 27px),
+      radial-gradient(circle at 84% 78%, var(--teal-soft) 0 34px, transparent 35px),
+      var(--surface-2);
+  }
+  .photo.noimg img{display:none}
+  .photo.noimg .fallback{display:flex}
+  .photo .fallback .fb-name{font-weight:900; font-size:20px; color:var(--ink)}
+  .photo .fallback .fb-note{font-size:12px; color:var(--muted)}
+  .kind-tag{
+    position:absolute; left:10px; top:10px; z-index:2;
+    background:rgba(15,87,69,.9); color:#fff; font-weight:700; font-size:13px;
+    padding:3px 11px; border-radius:999px;
+  }
+  .fav-btn{
+    position:absolute; right:8px; top:8px; z-index:2;
+    width:44px; height:44px; border-radius:50%; border:1px solid var(--line);
+    background:var(--surface); color:var(--muted);
+    display:grid; place-items:center; font-size:20px; line-height:1;
+    box-shadow:0 3px 10px rgba(0,0,0,.16); transition:transform .15s ease;
+  }
+  .fav-btn:hover{transform:scale(1.15) rotate(-6deg)}
+  .fav-btn[aria-pressed="true"]{color:var(--coral); border-color:var(--coral); background:var(--coral-soft); animation:heartbeat .5s ease}
+  .card-body{padding:14px 16px 16px; display:flex; flex-direction:column; gap:6px; flex:1}
+  .card-body h2{margin:0; font-size:21px; font-weight:900; line-height:1.3}
+  .card-body h2 .temp{font-size:12px; font-weight:700; color:var(--muted); margin-left:6px; vertical-align:2px}
+  .meta{margin:0; color:var(--teal-deep); font-weight:700; font-size:14px}
+  .personality{margin:0; font-size:15px}
+  .shelter-line{margin:0; color:var(--muted); font-size:13px; display:flex; gap:5px; align-items:flex-start}
+  .shelter-line svg{flex:none; margin-top:3px}
+  .card-actions{margin-top:auto; padding-top:10px; display:flex; gap:8px}
+  .adopt-btn{
+    flex:1.25; border:0; border-radius:999px; min-height:46px; padding:10px 12px;
+    background:linear-gradient(135deg,var(--coral),var(--sunny)); color:#fff;
+    font-weight:900; font-size:15px; box-shadow:0 8px 18px rgba(228,87,46,.35);
+    transition:transform .16s ease, box-shadow .16s ease;
+  }
+  .adopt-btn:hover{transform:translateY(-2px) scale(1.03); box-shadow:0 12px 24px rgba(228,87,46,.45)}
+  .adopt-btn:active{transform:scale(.97)}
+  .detail-btn{
+    flex:1; border:2px solid var(--teal); background:transparent; border-radius:999px;
+    color:var(--teal-deep); font-weight:900; font-size:14px; min-height:46px; padding:10px 8px;
+    transition:all .16s ease;
+  }
+  .detail-btn:hover{background:var(--teal-soft); transform:translateY(-2px)}
+  @media (max-width:560px){
+    .card-actions{flex-direction:column}
+    .adopt-btn,.detail-btn{width:100%}
+  }
+  .empty{text-align:center; padding:52px 20px; color:var(--muted); background:var(--surface); border:1px dashed var(--line); border-radius:var(--radius)}
+  .empty .big{font-size:20px; font-weight:900; color:var(--ink); margin:0 0 6px}
+  .empty p{margin:0 0 16px}
+  .empty button{border:0; background:var(--teal); color:#fff; font-weight:700; padding:10px 22px; border-radius:999px; min-height:44px}
+
+  /* ---------- sections ---------- */
+  .section{max-width:1120px; margin:0 auto; padding:34px 16px 10px}
+  .section h2.sec-title{margin:0 0 6px; font-size:clamp(24px,5vw,34px); font-weight:900; line-height:1.3}
+  .section p.sec-lead{margin:0 0 20px; color:var(--muted); max-width:44em}
+  .prep-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:16px}
+  .prep-card{
+    background:var(--surface); border:1px solid var(--line); border-radius:var(--radius);
+    padding:20px; box-shadow:var(--shadow); transition:transform .2s ease;
+  }
+  @media (hover:hover){ .prep-card:hover{transform:translateY(-5px) rotate(.5deg)} }
+  .prep-card .icon{
+    width:52px; height:52px; border-radius:16px; display:grid; place-items:center; font-size:26px;
+    background:var(--teal-soft); margin-bottom:12px; animation:bounceSoft 3s ease-in-out infinite;
+  }
+  .prep-card:nth-child(2) .icon{background:var(--coral-soft); animation-delay:.4s}
+  .prep-card:nth-child(3) .icon{background:#fdf0d5; animation-delay:.8s}
+  .prep-card:nth-child(4) .icon{background:#e6e2fb; animation-delay:1.2s}
+  @media (prefers-color-scheme: dark){
+    .prep-card:nth-child(3) .icon{background:#3a2f18}
+    .prep-card:nth-child(4) .icon{background:#2a2545}
+  }
+  .prep-card h3{margin:0 0 10px; font-size:18px; font-weight:900}
+  .check-list{list-style:none; margin:0; padding:0; display:grid; gap:9px; font-size:15px}
+  .check-list li{display:flex; gap:9px; align-items:flex-start}
+  .check-list li::before{
+    content:"✓"; flex:none; width:22px; height:22px; margin-top:2px; border-radius:50%;
+    background:var(--teal); color:#fff; font-size:13px; font-weight:900;
+    display:grid; place-items:center;
+  }
+  .prep-note{
+    margin-top:18px; background:var(--coral-soft); border:2px dashed var(--coral);
+    border-radius:var(--radius); padding:16px 20px; font-weight:700;
+  }
+  .steps{display:grid; gap:0; position:relative}
+  .step{display:flex; gap:18px; padding:16px 0; position:relative}
+  .step::before{
+    content:""; position:absolute; left:27px; top:74px; bottom:-8px; width:4px; border-radius:4px;
+    background:repeating-linear-gradient(var(--line) 0 8px, transparent 8px 16px);
+  }
+  .step:last-child::before{display:none}
+  .step .num{
+    flex:none; width:56px; height:56px; border-radius:50%; display:grid; place-items:center;
+    background:linear-gradient(140deg,var(--teal),#2a9273); color:#fff;
+    font-size:22px; font-weight:900; box-shadow:var(--shadow); position:relative; z-index:1;
+    animation:stepGlow 2.6s ease-in-out infinite;
+  }
+  .step:nth-child(even) .num{background:linear-gradient(140deg,var(--coral),var(--sunny)); animation-delay:1.3s}
+  .step .step-body{
+    flex:1; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius);
+    padding:16px 20px; box-shadow:var(--shadow); transition:transform .2s ease;
+  }
+  @media (hover:hover){ .step .step-body:hover{transform:translateX(6px)} }
+  .step h3{margin:0 0 4px; font-size:18px; font-weight:900}
+  .step p{margin:0; color:var(--muted); font-size:15px}
+  .faq details{
+    background:var(--surface); border:1px solid var(--line); border-radius:16px;
+    padding:14px 18px; margin-bottom:10px; box-shadow:var(--shadow);
+  }
+  .faq summary{font-weight:900; cursor:pointer; font-size:16px}
+  .faq details p{margin:8px 0 2px; color:var(--muted); font-size:15px}
+  .big-cta{
+    margin:26px 0 8px; border-radius:26px; padding:28px 24px; text-align:center; color:#fff;
+    background:linear-gradient(140deg,var(--coral),var(--sunny)); position:relative; overflow:hidden;
+  }
+  .big-cta h3{margin:0 0 6px; font-size:clamp(21px,4.6vw,28px); font-weight:900}
+  .big-cta p{margin:0 auto 16px; max-width:34em; opacity:.96}
+  .big-cta a{
+    display:inline-flex; align-items:center; gap:7px; background:#fff; color:var(--coral);
+    font-weight:900; text-decoration:none; border-radius:999px; padding:12px 26px; min-height:50px;
+    transition:transform .18s ease; box-shadow:0 10px 22px rgba(0,0,0,.22);
+  }
+  .big-cta a:hover{transform:translateY(-3px) scale(1.04)}
+
+  /* ---------- footer contact ---------- */
+  footer{margin-top:44px; background:var(--teal-deep); color:#eaf5ef}
+  @media (prefers-color-scheme: dark){ footer{background:#0b2e24} }
+  .footer-inner{max-width:1120px; margin:0 auto; padding:34px 16px 40px}
+  .footer-inner h2{margin:0 0 4px; font-size:24px; font-weight:900; color:#fff}
+  .footer-inner p.foot-lead{margin:0 0 20px; opacity:.88; font-size:15px}
+  .contact-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:14px}
+  .contact-card{
+    background:rgba(255,255,255,.09); border:1px solid rgba(255,255,255,.22);
+    border-radius:18px; padding:16px 18px; transition:transform .2s ease, background .2s ease;
+  }
+  @media (hover:hover){ .contact-card:hover{transform:translateY(-4px); background:rgba(255,255,255,.15)} }
+  .contact-card h3{margin:0 0 8px; font-size:16px; font-weight:900; color:#fff}
+  .contact-card p{margin:3px 0; font-size:14px; opacity:.94}
+  .contact-card a{color:#ffd9a8; font-weight:900; text-decoration:none}
+  .contact-card a:hover{text-decoration:underline}
+  .foot-note{margin:24px 0 0; font-size:13.5px; opacity:.85; line-height:1.9; text-align:center}
+  .foot-note .note{color:#fff; font-weight:700; opacity:1}
+
+  /* ---------- dialogs ---------- */
+  dialog{border:0; padding:0; background:transparent; max-width:min(560px,94vw); width:100%; max-height:92dvh; margin:auto}
+  dialog::backdrop{background:rgba(10,25,20,.55); backdrop-filter:blur(3px)}
+  dialog[open] .sheet{animation:popIn .45s cubic-bezier(.22,.9,.32,1.2) both}
+  .sheet{
+    background:var(--surface); color:var(--ink); border-radius:24px; overflow:hidden;
+    box-shadow:0 24px 60px rgba(0,0,0,.35); max-height:92dvh; overflow-y:auto; position:relative;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  @media (max-width:560px){
+    dialog{max-width:100vw; margin:auto auto 0}
+    .sheet{border-radius:24px 24px 0 0; max-height:94dvh}
+  }
+  .sheet .photo{aspect-ratio:16/10}
+  .sheet-body{padding:18px 20px 22px}
+  .sheet-head{display:flex; align-items:flex-start; justify-content:space-between; gap:12px}
+  .sheet-head h2{margin:0; font-size:28px; font-weight:900; line-height:1.25}
+  .sheet-head .sub{margin:2px 0 0; color:var(--muted); font-size:14px; font-weight:500}
+  .close-btn{
+    flex:none; width:44px; height:44px; border-radius:50%;
+    border:1px solid var(--line); background:var(--surface-2); color:var(--ink);
+    font-size:19px; display:grid; place-items:center; transition:transform .18s ease;
+  }
+  .close-btn:hover{transform:rotate(90deg)}
+  dl.facts{margin:16px 0 0; display:grid; grid-template-columns:5.2em 1fr; row-gap:10px; column-gap:14px}
+  dl.facts dt{font-weight:900; color:var(--teal-deep); font-size:14px; padding-top:1px}
+  dl.facts dd{margin:0; font-size:15px; word-break:break-word}
+  dl.facts dd .mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:14px; letter-spacing:.02em}
+  .health-note{color:var(--amber); font-weight:700}
+  .sheet-actions{display:flex; flex-wrap:wrap; gap:10px; margin-top:20px}
+  .sheet-actions .primary,.sheet-actions .ghost,.sheet-actions .adopt-big{
+    flex:1 1 150px; min-height:50px; border-radius:999px; font-weight:900; font-size:15px;
+    display:inline-flex; align-items:center; justify-content:center; gap:7px;
+    text-decoration:none; padding:10px 16px; text-align:center; transition:transform .16s ease;
+  }
+  .sheet-actions .primary{background:var(--teal); color:#fff; border:1px solid var(--teal)}
+  .sheet-actions .adopt-big{background:linear-gradient(135deg,var(--coral),var(--sunny)); color:#fff; border:0; box-shadow:0 10px 22px rgba(228,87,46,.4); flex-basis:100%}
+  .sheet-actions .adopt-big:hover{transform:translateY(-2px) scale(1.02)}
+  .sheet-actions .ghost{background:var(--surface); color:var(--ink); border:1px solid var(--line)}
+  .sheet-actions .ghost[aria-pressed="true"]{color:var(--coral); border-color:var(--coral); background:var(--coral-soft)}
+  .copied{color:var(--teal); font-weight:700; font-size:14px; min-height:22px; margin:10px 0 0}
+
+  /* adopt contact card */
+  .adopt-banner{
+    background:linear-gradient(140deg,var(--coral),var(--sunny)); color:#fff;
+    padding:22px 20px 18px; text-align:center; position:relative; overflow:hidden;
+  }
+  .adopt-banner .asking{margin:0; font-size:14px; font-weight:700; letter-spacing:.08em; opacity:.95}
+  .adopt-banner .who{margin:2px 0 0; font-size:30px; font-weight:900; line-height:1.3}
+  .adopt-banner .who .heart-ico{display:inline-block; animation:heartbeat 1.4s ease-in-out infinite}
+  .adopt-banner .who-sub{margin:2px 0 0; font-size:14px; opacity:.95}
+  .adopt-banner .close-btn{position:absolute; right:12px; top:12px; background:rgba(255,255,255,.22); border-color:rgba(255,255,255,.5); color:#fff}
+  .contact-rows{display:grid; gap:12px; margin-top:4px}
+  .contact-row{
+    display:flex; gap:13px; align-items:flex-start; background:var(--surface-2);
+    border:1px solid var(--line); border-radius:16px; padding:13px 16px;
+  }
+  .contact-row .c-icon{
+    flex:none; width:42px; height:42px; border-radius:13px; display:grid; place-items:center;
+    background:var(--surface); font-size:20px; box-shadow:var(--shadow);
+  }
+  .contact-row .c-label{margin:0; font-size:12.5px; font-weight:900; color:var(--teal-deep); letter-spacing:.06em}
+  .contact-row .c-value{margin:1px 0 0; font-size:16px; font-weight:700; word-break:break-word}
+  .contact-row .c-value a{color:var(--coral); text-decoration:none}
+  .contact-row .c-value a:hover{text-decoration:underline}
+  .contact-row .c-note{margin:1px 0 0; font-size:13px; color:var(--muted)}
+  .burst-heart{
+    position:absolute; left:50%; top:130px; z-index:5; pointer-events:none;
+    color:var(--coral); font-size:22px; animation:burstUp 1.15s ease-out both;
+  }
+</style>
+</head>
+<body>
+
+<!-- ======== 右上角導覽：首頁 / 志工招募 / 認養流程 ======== -->
+<nav class="topnav" aria-label="網站導覽">
+  <div class="topnav-inner">
+    <a class="brand" href="#home" aria-label="回首頁">
+      <span class="paw-badge" aria-hidden="true">
+        <svg width="21" height="21" viewBox="0 0 100 100" fill="#fff"><ellipse cx="50" cy="66" rx="24" ry="18"/><circle cx="24" cy="42" r="10"/><circle cx="41" cy="30" r="10"/><circle cx="60" cy="30" r="10"/><circle cx="77" cy="42" r="10"/></svg>
+      </span>
+      <span class="brand-text">中部毛孩認養站</span>
+    </a>
+    <div class="nav-links">
+      <a href="#home" data-nav="home" aria-current="page">首頁</a>
+      <a href="#volunteer" data-nav="volunteer">志工招募</a>
+      <a href="#process" data-nav="process">認養流程</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ================= 首頁 ================= -->
+<div id="view-home">
+  <header class="hero">
+    <svg class="float-paw" style="left:5%;top:16%;--r:-18deg" width="74" height="74" viewBox="0 0 100 100" fill="#fff" aria-hidden="true"><ellipse cx="50" cy="66" rx="24" ry="18"/><circle cx="24" cy="42" r="10"/><circle cx="41" cy="30" r="10"/><circle cx="60" cy="30" r="10"/><circle cx="77" cy="42" r="10"/></svg>
+    <svg class="float-paw" style="right:6%;top:10%;--r:16deg;animation-delay:.8s" width="96" height="96" viewBox="0 0 100 100" fill="#fff" aria-hidden="true"><ellipse cx="50" cy="66" rx="24" ry="18"/><circle cx="24" cy="42" r="10"/><circle cx="41" cy="30" r="10"/><circle cx="60" cy="30" r="10"/><circle cx="77" cy="42" r="10"/></svg>
+    <svg class="float-paw" style="right:20%;bottom:8%;--r:-10deg;animation-delay:1.6s" width="56" height="56" viewBox="0 0 100 100" fill="#fff" aria-hidden="true"><ellipse cx="50" cy="66" rx="24" ry="18"/><circle cx="24" cy="42" r="10"/><circle cx="41" cy="30" r="10"/><circle cx="60" cy="30" r="10"/><circle cx="77" cy="42" r="10"/></svg>
+    <svg class="float-paw" style="left:22%;bottom:12%;--r:12deg;animation-delay:2.2s" width="48" height="48" viewBox="0 0 100 100" fill="#fff" aria-hidden="true"><ellipse cx="50" cy="66" rx="24" ry="18"/><circle cx="24" cy="42" r="10"/><circle cx="41" cy="30" r="10"/><circle cx="60" cy="30" r="10"/><circle cx="77" cy="42" r="10"/></svg>
+    <div class="hero-inner">
+      <p class="where">中部地區 · 臺中／彰化／南投／雲林／苗栗</p>
+      <h1>牠們正在等<span class="hl">一個家</span></h1>
+      <p class="lead">10 隻小狗＋10 隻小貓，來自中部五縣市的收容所。看到心動的毛小孩，按「我想認養」就能拿到收容所的聯絡方式喔！</p>
+      <div class="hero-stats" aria-label="數量一覽">
+        <span>🐶 小狗 10 隻</span><span>🐱 小貓 10 隻</span><span>🏠 收容所 6 處</span>
+      </div>
+      <div class="hero-cta">
+        <a class="cta-main" href="#pets">♥ 來認識毛小孩</a>
+        <a class="cta-sub" href="#process">認養流程怎麼走？</a>
+      </div>
+    </div>
+  </header>
+  <div class="paw-ribbon" aria-hidden="true">
+    <div class="track">
+      <span>🐾 認養代替購買</span><span>🐾 給浪浪一個家</span><span>🐾 領養不棄養</span><span>🐾 先電話確認再出發</span><span>🐾 毛小孩等你回家</span>
+      <span>🐾 認養代替購買</span><span>🐾 給浪浪一個家</span><span>🐾 領養不棄養</span><span>🐾 先電話確認再出發</span><span>🐾 毛小孩等你回家</span>
+    </div>
+  </div>
+
+  <div class="controls" id="pets">
+    <div class="controls-inner">
+      <div class="seg" role="group" aria-label="依種類篩選">
+        <button type="button" data-kind="全部" aria-pressed="true">全部 20</button>
+        <button type="button" data-kind="狗" aria-pressed="false">🐶 小狗 10</button>
+        <button type="button" data-kind="貓" aria-pressed="false">🐱 小貓 10</button>
+      </div>
+      <button type="button" class="fav-toggle" id="favToggle" aria-pressed="false">
+        <span class="heart" aria-hidden="true">♥</span>只看收藏
+        <span class="fav-count" id="favCount">0</span>
+      </button>
+      <div class="search">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
+        <input id="q" type="search" placeholder="搜尋名稱或品種（例如：阿黑、貴賓）" aria-label="搜尋名稱或品種" autocomplete="off">
+      </div>
+    </div>
+  </div>
+
+  <main>
+    <p class="result-line" id="resultLine" aria-live="polite"></p>
+    <div class="grid" id="grid"></div>
+    <div class="empty" id="empty" hidden>
+      <p class="big" id="emptyTitle">找不到符合的動物</p>
+      <p id="emptyText">換個關鍵字，或清除篩選看看全部 20 隻。</p>
+      <button type="button" id="clearBtn">清除篩選</button>
+    </div>
+  </main>
+
+  <!-- ======== 認養前準備 ======== -->
+  <section class="section" id="prep" aria-labelledby="prepTitle">
+    <h2 class="sec-title" id="prepTitle">🧺 認養前準備</h2>
+    <p class="sec-lead">帶毛小孩回家之前，先對照這份清單檢查一下：你的家、你的時間和家人，都準備好迎接新成員了嗎？</p>
+    <div class="prep-grid">
+      <div class="prep-card">
+        <div class="icon" aria-hidden="true">🏠</div>
+        <h3>居家環境</h3>
+        <ul class="check-list">
+          <li>有安全、通風的休息空間，不長期關籠或綁在戶外</li>
+          <li>陽台、窗戶裝好防護網，避免貓咪墜落或狗狗跳出</li>
+          <li>收好電線、清潔劑、藥品和對寵物有毒的植物食物</li>
+          <li>租屋先確認房東同意飼養，並問清社區規定</li>
+        </ul>
+      </div>
+      <div class="prep-card">
+        <div class="icon" aria-hidden="true">⏰</div>
+        <h3>時間與陪伴</h3>
+        <ul class="check-list">
+          <li>狗狗每天需要散步、陪玩，貓咪也需要互動和遊戲</li>
+          <li>幼犬幼貓需要更多照顧與訓練，作息會被打亂一陣子</li>
+          <li>出差、旅行時，有家人或寵物旅館可以代為照顧</li>
+          <li>願意陪牠 10 年以上，直到牠老去</li>
+        </ul>
+      </div>
+      <div class="prep-card">
+        <div class="icon" aria-hidden="true">💰</div>
+        <h3>經濟與醫療</h3>
+        <ul class="check-list">
+          <li>每月飼料、貓砂、用品等固定開銷有預算</li>
+          <li>疫苗、驅蟲、健康檢查的費用已先了解</li>
+          <li>生病或意外時，有能力負擔獸醫醫療費</li>
+          <li>家附近有信任的動物醫院，知道急診去哪裡</li>
+        </ul>
+      </div>
+      <div class="prep-card">
+        <div class="icon" aria-hidden="true">👨‍👩‍👧</div>
+        <h3>家人共識</h3>
+        <ul class="check-list">
+          <li>全家人都同意養，並談好誰負責餵食、清理、散步</li>
+          <li>家裡沒有人對貓狗嚴重過敏</li>
+          <li>已有寵物的話，想好新舊成員如何慢慢認識</li>
+          <li>小孩知道要溫柔對待動物，不拉扯、不驚嚇牠</li>
+        </ul>
+      </div>
+    </div>
+    <p class="prep-note">♥ 小提醒：如果清單裡有幾項還沒準備好，沒關係——先把環境整理好，或到<a href="#volunteer" style="color:var(--coral);font-weight:900">志工招募</a>陪毛小孩玩，也是一種愛牠們的方式。準備好了，再把牠接回家，幸福才長久！</p>
+  </section>
+</div>
+
+<!-- ================= 志工招募 ================= -->
+<div id="view-volunteer" hidden>
+  <header class="hero">
+    <svg class="float-paw" style="left:6%;top:18%;--r:-14deg" width="70" height="70" viewBox="0 0 100 100" fill="#fff" aria-hidden="true"><ellipse cx="50" cy="66" rx="24" ry="18"/><circle cx="24" cy="42" r="10"/><circle cx="41" cy="30" r="10"/><circle cx="60" cy="30" r="10"/><circle cx="77" cy="42" r="10"/></svg>
+    <svg class="float-paw" style="right:7%;top:12%;--r:18deg;animation-delay:1s" width="92" height="92" viewBox="0 0 100 100" fill="#fff" aria-hidden="true"><ellipse cx="50" cy="66" rx="24" ry="18"/><circle cx="24" cy="42" r="10"/><circle cx="41" cy="30" r="10"/><circle cx="60" cy="30" r="10"/><circle cx="77" cy="42" r="10"/></svg>
+    <div class="hero-inner">
+      <p class="where">志工招募 · 一起陪毛小孩等家</p>
+      <h1>你的陪伴，是牠們<span class="hl">最開心的事</span></h1>
+      <p class="lead">還不能把毛小孩帶回家也沒關係！來當志工，陪狗狗散步、陪貓咪玩耍，幫牠們拍美美的照片，讓更多人看見牠們、愛上牠們。</p>
+      <div class="hero-stats" aria-label="志工招募重點">
+        <span>🙋 滿 18 歲可申請</span><span>🗓️ 時間彈性排班</span><span>🎓 有行前訓練</span>
+      </div>
+      <div class="hero-cta">
+        <a class="cta-main" href="#contact">📞 電話詢問志工招募</a>
+        <a class="cta-sub" href="#home">先去看看毛小孩</a>
+      </div>
+    </div>
+  </header>
+  <div class="paw-ribbon" aria-hidden="true">
+    <div class="track">
+      <span>🐾 陪散步</span><span>🐾 陪玩耍</span><span>🐾 拍美照</span><span>🐾 幫送養</span><span>🐾 一起等家</span>
+      <span>🐾 陪散步</span><span>🐾 陪玩耍</span><span>🐾 拍美照</span><span>🐾 幫送養</span><span>🐾 一起等家</span>
+    </div>
+  </div>
+
+  <section class="section" aria-labelledby="volWorkTitle">
+    <h2 class="sec-title" id="volWorkTitle">🌈 志工都在做什麼？</h2>
+    <p class="sec-lead">不用獸醫專業，只要喜歡動物、有耐心，就能幫上大忙。下面四種工作，可以依你的興趣和時間挑選。</p>
+    <div class="prep-grid">
+      <div class="prep-card">
+        <div class="icon" aria-hidden="true">🦮</div>
+        <h3>陪伴散步</h3>
+        <ul class="check-list">
+          <li>牽狗狗到園區散步、曬太陽、放電</li>
+          <li>陪貓咪玩逗貓棒，練習親近人類</li>
+          <li>讓毛小孩更親人，提高被認養的機會</li>
+        </ul>
+      </div>
+      <div class="prep-card">
+        <div class="icon" aria-hidden="true">🧹</div>
+        <h3>清潔與餵食</h3>
+        <ul class="check-list">
+          <li>協助清理籠舍、換水、準備飼料</li>
+          <li>幫毛小孩梳毛、擦澡，保持乾淨舒服</li>
+          <li>觀察食慾和精神，異常時通報工作人員</li>
+        </ul>
+      </div>
+      <div class="prep-card">
+        <div class="icon" aria-hidden="true">📸</div>
+        <h3>拍照與宣傳</h3>
+        <ul class="check-list">
+          <li>幫毛小孩拍可愛照片和短影片</li>
+          <li>寫送養文案，分享到社群讓更多人看見</li>
+          <li>一張好照片，可能就是牠回家的門票</li>
+        </ul>
+      </div>
+      <div class="prep-card">
+        <div class="icon" aria-hidden="true">🎪</div>
+        <h3>活動支援</h3>
+        <ul class="check-list">
+          <li>認養活動、園區參觀日的現場協助</li>
+          <li>引導民眾認識毛小孩、介紹個性</li>
+          <li>協助動物保護教育宣導</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="volStepTitle">
+    <h2 class="sec-title" id="volStepTitle">🙋 怎麼加入志工？</h2>
+    <p class="sec-lead">四個步驟就能開始。各收容所的志工制度略有不同，實際以各園區公告為準，出發前先打電話問最保險。</p>
+    <div class="steps">
+      <div class="step"><div class="num" aria-hidden="true">1</div><div class="step-body">
+        <h3>挑一間離家近的收容所</h3>
+        <p>看看頁面最下方「聯絡資訊」，選一間你方便常去的園區——能長期、穩定來陪牠們最重要。</p>
+      </div></div>
+      <div class="step"><div class="num" aria-hidden="true">2</div><div class="step-body">
+        <h3>打電話詢問志工招募</h3>
+        <p>在園區開放時間打電話，詢問目前是否招募志工、需要什麼資格、如何報名。</p>
+      </div></div>
+      <div class="step"><div class="num" aria-hidden="true">3</div><div class="step-body">
+        <h3>參加行前訓練</h3>
+        <p>學習安全牽繩、動物肢體語言和園區規定，保護自己也保護毛小孩。</p>
+      </div></div>
+      <div class="step"><div class="num" aria-hidden="true">4</div><div class="step-body">
+        <h3>排班上工，陪牠們等家</h3>
+        <p>依園區排班到場服務。穿好走的鞋、帶水壺，準備好被毛小孩融化吧！</p>
+      </div></div>
+    </div>
+
+    <div class="prep-grid" style="margin-top:22px">
+      <div class="prep-card">
+        <div class="icon" aria-hidden="true">✅</div>
+        <h3>適合這樣的人</h3>
+        <ul class="check-list">
+          <li>喜歡動物，不怕髒、不怕被熱情撲倒</li>
+          <li>能配合園區開放時間，準時到場</li>
+          <li>願意長期投入，而不是只來一次</li>
+        </ul>
+      </div>
+      <div class="prep-card">
+        <div class="icon" aria-hidden="true">⚠️</div>
+        <h3>注意事項</h3>
+        <ul class="check-list">
+          <li>未滿 18 歲請先詢問園區規定，部分園區需家長陪同</li>
+          <li>不要自行餵食園區外的食物</li>
+          <li>身體不適或家裡寵物生病時，先休息再來</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="big-cta">
+      <h3>♥ 準備好陪牠們等家了嗎？</h3>
+      <p>打一通電話給離你最近的收容所，問問志工招募的最新消息。你的出現，可能就是某隻毛小孩最期待的一天。</p>
+      <a href="#contact">查看各收容所聯絡資訊 →</a>
+    </div>
+  </section>
+</div>
+
+<!-- ================= 認養流程 ================= -->
+<div id="view-process" hidden>
+  <header class="hero">
+    <svg class="float-paw" style="left:6%;top:18%;--r:-14deg" width="70" height="70" viewBox="0 0 100 100" fill="#fff" aria-hidden="true"><ellipse cx="50" cy="66" rx="24" ry="18"/><circle cx="24" cy="42" r="10"/><circle cx="41" cy="30" r="10"/><circle cx="60" cy="30" r="10"/><circle cx="77" cy="42" r="10"/></svg>
+    <svg class="float-paw" style="right:7%;top:12%;--r:18deg;animation-delay:1s" width="92" height="92" viewBox="0 0 100 100" fill="#fff" aria-hidden="true"><ellipse cx="50" cy="66" rx="24" ry="18"/><circle cx="24" cy="42" r="10"/><circle cx="41" cy="30" r="10"/><circle cx="60" cy="30" r="10"/><circle cx="77" cy="42" r="10"/></svg>
+    <div class="hero-inner">
+      <p class="where">認養流程 · 六步驟帶牠回家</p>
+      <h1>從心動到回家，<span class="hl">只要六步</span></h1>
+      <p class="lead">認養一點都不難！先在網站上認識毛小孩，再打電話、到現場互動，確認彼此適合後辦理登記，就能把新家人接回家。</p>
+      <div class="hero-stats" aria-label="認養流程重點">
+        <span>📞 先電話確認</span><span>🪪 帶身分證件</span><span>🏠 當天可接回家*</span>
+      </div>
+      <div class="hero-cta">
+        <a class="cta-main" href="#home">♥ 回首頁挑毛小孩</a>
+        <a class="cta-sub" href="#prep">先看認養前準備</a>
+      </div>
+    </div>
+  </header>
+  <div class="paw-ribbon" aria-hidden="true">
+    <div class="track">
+      <span>🐾 挑選毛孩</span><span>🐾 電話確認</span><span>🐾 現場互動</span><span>🐾 諮詢評估</span><span>🐾 辦理登記</span><span>🐾 帶牠回家</span>
+      <span>🐾 挑選毛孩</span><span>🐾 電話確認</span><span>🐾 現場互動</span><span>🐾 諮詢評估</span><span>🐾 辦理登記</span><span>🐾 帶牠回家</span>
+    </div>
+  </div>
+
+  <section class="section" aria-labelledby="procStepTitle">
+    <h2 class="sec-title" id="procStepTitle">🐾 認養六步驟</h2>
+    <p class="sec-lead">各收容所的細節規定可能略有不同，以下是一般流程；實際辦理方式、開放時間與費用，請以各園區公告和電話確認為準。</p>
+    <div class="steps">
+      <div class="step"><div class="num" aria-hidden="true">1</div><div class="step-body">
+        <h3>挑選心動的毛小孩</h3>
+        <p>在<a href="#home" style="color:var(--coral);font-weight:900">首頁</a>瀏覽 10 隻小狗和 10 隻小貓，用篩選和搜尋找到喜歡的牠，記下牠的名字和「收容編號」。</p>
+      </div></div>
+      <div class="step"><div class="num" aria-hidden="true">2</div><div class="step-body">
+        <h3>打電話確認</h3>
+        <p>按卡片上的「我想認養」，照聯絡卡上的電話打給收容所，報上收容編號，確認牠還在園區、開放時間和需要帶的文件。</p>
+      </div></div>
+      <div class="step"><div class="num" aria-hidden="true">3</div><div class="step-body">
+        <h3>到現場互動認識</h3>
+        <p>在開放時間到園區和牠見面：摸摸牠、牽牠散步、陪牠玩，看看個性合不合，也聽工作人員介紹牠的習慣。</p>
+      </div></div>
+      <div class="step"><div class="num" aria-hidden="true">4</div><div class="step-body">
+        <h3>諮詢與評估</h3>
+        <p>工作人員會和你聊聊居家環境、飼養經驗和照顧計畫，確認你準備好了。這不是考試，是幫你和毛小孩找到最適合的彼此。</p>
+      </div></div>
+      <div class="step"><div class="num" aria-hidden="true">5</div><div class="step-body">
+        <h3>辦理認養登記</h3>
+        <p>填寫認養申請、核對身分證件，辦理寵物登記（晶片）和絕育、疫苗等相關手續，繳交各園區規定的費用（如有）。</p>
+      </div></div>
+      <div class="step"><div class="num" aria-hidden="true">6</div><div class="step-body">
+        <h3>帶牠回家，開始新生活 🎉</h3>
+        <p>用牽繩或外出籠把牠安全接回家。頭幾天讓牠慢慢適應新環境，固定餵食和散步時間，牠很快就會把你當家人。</p>
+      </div></div>
+    </div>
+    <p style="color:var(--muted);font-size:13.5px;margin:14px 2px 0">* 是否能當天接回家，依各園區流程和動物狀況而定，請電話確認。</p>
+  </section>
+
+  <section class="section" aria-labelledby="procDocTitle">
+    <h2 class="sec-title" id="procDocTitle">🎒 出發前帶這些</h2>
+    <p class="sec-lead">先把東西準備好，現場辦理更順利。</p>
+    <div class="prep-grid">
+      <div class="prep-card">
+        <div class="icon" aria-hidden="true">🪪</div>
+        <h3>證件文件</h3>
+        <ul class="check-list">
+          <li>身分證（認養人需年滿 18 歲，未成年需家長同意與陪同）</li>
+          <li>毛小孩的收容編號（在卡片和聯絡卡上）</li>
+          <li>部分園區可能要求其他文件，電話時先問清楚</li>
+        </ul>
+      </div>
+      <div class="prep-card">
+        <div class="icon" aria-hidden="true">🧺</div>
+        <h3>接牠回家的用品</h3>
+        <ul class="check-list">
+          <li>狗狗：牽繩、胸背帶；貓咪：外出籠或提袋</li>
+          <li>車上鋪好毛巾或尿布墊，讓牠安心</li>
+          <li>回家先備好水碗、飼料和安靜的休息角落</li>
+        </ul>
+      </div>
+      <div class="prep-card">
+        <div class="icon" aria-hidden="true">💉</div>
+        <h3>絕育與疫苗</h3>
+        <ul class="check-list">
+          <li>多數毛小孩已完成絕育，狀況寫在卡片「健康狀況」</li>
+          <li>狂犬病疫苗等紀錄，辦理時向工作人員確認</li>
+          <li>回家後依獸醫建議安排健康檢查與疫苗補強</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section faq" aria-labelledby="procFaqTitle">
+    <h2 class="sec-title" id="procFaqTitle">💬 常見問題</h2>
+    <p class="sec-lead">點開問題看答案。</p>
+    <details>
+      <summary>認養要花錢嗎？</summary>
+      <p>公立收容所認養通常只需負擔寵物登記、絕育、疫苗等規費，各園區金額不同，也可能有補助方案。打電話確認時順便問清楚最準確。</p>
+    </details>
+    <details>
+      <summary>我喜歡的毛小孩被別人認養走了怎麼辦？</summary>
+      <p>收容所的動物流動很快，網站資料是查詢當下的快照。出發前先電話確認；如果牠已經找到家，也替牠開心，再回首頁看看其他等家的毛小孩，緣分常常就在下一張卡片。</p>
+    </details>
+    <details>
+      <summary>第一次養寵物，適合認養嗎？</summary>
+      <p>適合！建議先看首頁下方的「認養前準備」清單，現場互動時也多問工作人員牠的個性與照顧方式。個性穩定親人的成犬成貓，通常對新手特別友善。</p>
+    </details>
+    <details>
+      <summary>帶回家後牠不適應怎麼辦？</summary>
+      <p>頭幾天躲起來、食慾差都很常見，給牠安靜的空間和固定的作息，不要強迫互動。若持續不吃不喝或精神很差，請盡快帶去動物醫院檢查，也可以打電話回園區諮詢。</p>
+    </details>
+    <div class="big-cta">
+      <h3>♥ 流程都懂了，就差那隻毛小孩！</h3>
+      <p>回首頁看看 10 隻小狗和 10 隻小貓，按下「我想認養」，打電話給收容所，牠的回家之路就開始了。</p>
+      <a href="#home">回首頁認識毛小孩 →</a>
+    </div>
+  </section>
+</div>
+
+<!-- ======== 底部聯絡資訊 ======== -->
+<footer id="contact">
+  <div class="footer-inner">
+    <h2>📞 聯絡資訊</h2>
+    <p class="foot-lead">想認養或當志工，先打電話給毛小孩所在的收容所，確認牠還在園區和開放時間，再出發喔！</p>
+    <div class="contact-grid" id="contactGrid"></div>
+    <p class="foot-note">
+      <span class="note">名稱為網站展示用的暫名；健康狀況與認養狀態請向收容所確認。</span><br>
+      資料來源：農業部動物認領養開放資料（2026-12-28 查詢）；收容所電話、地址與開放時間整理自農業部動物保護資訊網及各園區公告（2026-12-30 查詢），實際以各園區最新公告為準。<br>
+      個性為參考描述，實際狀況以收容所公告為準。
+    </p>
+  </div>
+</footer>
+
+<!-- ======== 毛小孩詳細資料 ======== -->
+<dialog id="detail" aria-labelledby="dName">
+  <div class="sheet">
+    <div class="photo" id="dPhotoWrap">
+      <img id="dPhoto" alt="">
+      <div class="fallback" aria-hidden="true">
+        <svg width="64" height="64" viewBox="0 0 100 100" fill="currentColor"><ellipse cx="50" cy="66" rx="24" ry="18"/><circle cx="24" cy="42" r="10"/><circle cx="41" cy="30" r="10"/><circle cx="60" cy="30" r="10"/><circle cx="77" cy="42" r="10"/></svg>
+        <span class="fb-name" id="dFallbackName"></span>
+        <span class="fb-note">照片暫時載入不了，可點下方「開啟原始照片」</span>
+      </div>
+      <span class="kind-tag" id="dKind"></span>
+    </div>
+    <div class="sheet-body">
+      <div class="sheet-head">
+        <div>
+          <h2 id="dName"></h2>
+          <p class="sub" id="dSub"></p>
+        </div>
+        <button type="button" class="close-btn" id="dClose" aria-label="關閉詳細資料">✕</button>
+      </div>
+      <dl class="facts">
+        <dt>品種</dt><dd id="dBreed"></dd>
+        <dt>年齡</dt><dd id="dAge"></dd>
+        <dt>性別</dt><dd id="dGender"></dd>
+        <dt>個性描述</dt><dd id="dPersonality"></dd>
+        <dt>健康狀況</dt><dd class="health-note" id="dHealth"></dd>
+        <dt>收容所</dt><dd id="dShelter"></dd>
+        <dt>收容編號</dt><dd><span class="mono" id="dId"></span></dd>
+      </dl>
+      <div class="sheet-actions">
+        <button type="button" class="adopt-big" id="dAdopt">♥ 我想認養牠</button>
+        <button type="button" class="ghost" id="dFav" aria-pressed="false"><span aria-hidden="true">♥</span><span id="dFavText">收藏牠</span></button>
+        <button type="button" class="ghost" id="dCopy">複製收容編號</button>
+        <a class="primary" id="dPhotoLink" href="#" target="_blank" rel="noopener">開啟原始照片 ↗</a>
+      </div>
+      <p class="copied" id="dCopied" aria-live="polite"></p>
+    </div>
+  </div>
+</dialog>
+
+<!-- ======== 「我想認養」溫馨聯絡資訊卡 ======== -->
+<dialog id="adoptDialog" aria-labelledby="aWho">
+  <div class="sheet" id="adoptSheet">
+    <div class="adopt-banner">
+      <p class="asking">💌 您目前正在詢問的毛小孩是</p>
+      <p class="who"><span class="heart-ico" aria-hidden="true">♥</span> <span id="aWho"></span></p>
+      <p class="who-sub" id="aWhoSub"></p>
+      <button type="button" class="close-btn" id="aClose" aria-label="關閉聯絡資訊卡">✕</button>
+    </div>
+    <div class="sheet-body">
+      <p style="margin:0 0 14px;color:var(--muted);font-size:15px">太棒了！打電話給牠所在的收容所，報上收容編號，就能確認牠還在不在園區、約時間去看牠喔。</p>
+      <div class="contact-rows">
+        <div class="contact-row">
+          <span class="c-icon" aria-hidden="true">🏠</span>
+          <div>
+            <p class="c-label">收容所</p>
+            <p class="c-value" id="aShelter"></p>
+            <p class="c-note" id="aHours"></p>
+          </div>
+        </div>
+        <div class="contact-row">
+          <span class="c-icon" aria-hidden="true">📞</span>
+          <div>
+            <p class="c-label">聯絡電話</p>
+            <p class="c-value"><a id="aPhone" href="#"></a></p>
+            <p class="c-note">點電話號碼就能直接撥打</p>
+          </div>
+        </div>
+        <div class="contact-row">
+          <span class="c-icon" aria-hidden="true">✉️</span>
+          <div>
+            <p class="c-label">聯絡信箱</p>
+            <p class="c-value" id="aEmail"></p>
+            <p class="c-note" id="aEmailNote"></p>
+          </div>
+        </div>
+        <div class="contact-row">
+          <span class="c-icon" aria-hidden="true">📍</span>
+          <div>
+            <p class="c-label">地址</p>
+            <p class="c-value" id="aAddress"></p>
+            <p class="c-note" id="aAddressNote"></p>
+          </div>
+        </div>
+        <div class="contact-row">
+          <span class="c-icon" aria-hidden="true">🏷️</span>
+          <div>
+            <p class="c-label">收容編號（打電話時報這個）</p>
+            <p class="c-value" id="aId" style="font-family:ui-monospace,SFMono-Regular,Menlo,monospace"></p>
+          </div>
+        </div>
+      </div>
+      <div class="sheet-actions">
+        <a class="adopt-big" id="aCall" href="#">📞 現在就打電話詢問</a>
+        <button type="button" class="ghost" id="aCopy">複製收容編號</button>
+        <a class="ghost" href="#process" id="aProcess">先看認養流程 →</a>
+      </div>
+      <p class="copied" id="aCopied" aria-live="polite"></p>
+    </div>
+  </div>
+</dialog>
+
+<script>
+var PETS = [
+  {kind:"狗", name:"阿黑", breed:"混種犬（黑棕色）", age:"成年", gender:"公", personality:"沉穩親人，喜歡散步陪伴", health:"已絕育；狂犬病疫苗未施打／待確認", shelter:"臺中市動物之家后里園區", id:"FAABG11507246004", photo:"https://www.pet.gov.tw/upload/pic/1785122108838.png"},
+  {kind:"狗", name:"小熊", breed:"混種犬（黑色）", age:"成年", gender:"公", personality:"活潑好動，學習力強", health:"已絕育；狂犬病疫苗未施打／待確認", shelter:"臺中市動物之家后里園區", id:"FAABG11507046005", photo:"https://www.pet.gov.tw/upload/pic/1783316221783.png"},
+  {kind:"狗", name:"豆豆", breed:"混種犬（黑色）", age:"幼年", gender:"公", personality:"年紀小、好奇心旺盛，需要耐心陪伴", health:"已絕育；狂犬病疫苗未施打／待確認", shelter:"臺中市動物之家后里園區", id:"FAABG11405266006", photo:"https://www.pet.gov.tw/upload/pic/1788931810090.png"},
+  {kind:"狗", name:"可可", breed:"貴賓犬（咖啡色）", age:"成年", gender:"公", personality:"親人撒嬌，適合家庭生活", health:"已絕育；狂犬病疫苗未施打／待確認", shelter:"臺中市動物之家后里園區", id:"FAABG11507176004", photo:"https://www.pet.gov.tw/upload/pic/1792637779163.png"},
+  {kind:"狗", name:"米米", breed:"混種犬（米色）", age:"成年", gender:"母", personality:"溫和乖巧，喜歡被摸摸", health:"已絕育；狂犬病疫苗未施打／待確認", shelter:"臺中市動物之家后里園區", id:"FAABG11508186004", photo:"https://www.pet.gov.tw/upload/pic/1787118450358.png"},
+  {kind:"狗", name:"巧克力", breed:"混種犬（黑棕色）", age:"成年", gender:"母", personality:"聰明警覺，適應力好", health:"已絕育；狂犬病疫苗未施打／待確認", shelter:"臺中市動物之家后里園區", id:"FAABG11507106008", photo:"https://www.pet.gov.tw/upload/pic/1791166182117.png"},
+  {kind:"狗", name:"斑斑", breed:"混種犬（黑白色）", age:"成年", gender:"母", personality:"開朗友善，喜歡和人互動", health:"已絕育；狂犬病疫苗未施打／待確認", shelter:"臺中市動物之家后里園區", id:"FAABG11508316012", photo:"https://www.pet.gov.tw/upload/pic/1788252441092.png"},
+  {kind:"狗", name:"黑糖", breed:"混種犬（黑色）", age:"幼年", gender:"母", personality:"幼犬活潑，需要陪玩與訓練", health:"未絕育；狂犬病疫苗未施打／待確認", shelter:"臺中市動物之家南屯園區", id:"FAAAG11003150010", photo:"https://www.pet.gov.tw/upload/pic/30594ef8-0e1b-4402-bbe1-12e0a017086e.jpg"},
+  {kind:"狗", name:"阿黃", breed:"混種犬（黃色）", age:"成年", gender:"公", personality:"忠誠穩重，是很好的陪伴犬", health:"已絕育；狂犬病疫苗未施打／待確認", shelter:"臺中市動物之家后里園區", id:"FAABG11508316009", photo:"https://www.pet.gov.tw/upload/pic/1792636569964.png"},
+  {kind:"狗", name:"奶茶", breed:"混種犬（黃色）", age:"成年", gender:"母", personality:"親切溫柔，喜歡戶外活動", health:"已絕育；狂犬病疫苗未施打／待確認", shelter:"臺中市動物之家后里園區", id:"FAABG11507246002", photo:"https://www.pet.gov.tw/upload/pic/1785121769916.png"},
+  {kind:"貓", name:"小雪", breed:"混種貓", age:"成年", gender:"母", personality:"安靜優雅，喜歡曬太陽", health:"已絕育；狂犬病疫苗未施打／待確認", shelter:"臺中市動物之家后里園區", id:"FAABG11510056005", photo:"https://www.pet.gov.tw/upload/pic/1793772092320.png"},
+  {kind:"貓", name:"虎妞", breed:"混種貓（虎斑色）", age:"成年", gender:"母", personality:"獨立聰明，觀察力強", health:"已絕育；狂犬病疫苗未施打／待確認", shelter:"臺中市動物之家后里園區", id:"FAABG11509306002", photo:"https://www.pet.gov.tw/upload/pic/1795585677393.png"},
+  {kind:"貓", name:"橘子", breed:"混種貓（黃色）", age:"成年", gender:"公", personality:"親人愛撒嬌，喜歡被抱", health:"已絕育；狂犬病疫苗未施打／待確認", shelter:"臺中市動物之家后里園區", id:"FAABG11511106003", photo:"https://www.pet.gov.tw/upload/pic/1795584555297.png"},
+  {kind:"貓", name:"布丁", breed:"混種貓（黃白色）", age:"成年", gender:"公", personality:"活潑好奇，喜歡玩逗貓棒", health:"已絕育；狂犬病疫苗未施打／待確認", shelter:"臺中市動物之家后里園區", id:"FAABG11511106004", photo:"https://www.pet.gov.tw/upload/pic/1796191378588.png"},
+  {kind:"貓", name:"阿虎", breed:"混種貓（黃虎斑色）", age:"成年", gender:"公", personality:"沉穩溫和，適應新環境快", health:"已絕育；狂犬病疫苗未施打／待確認", shelter:"彰化縣流浪狗中途之家臨時收容所", id:"GAAAG1151106008", photo:"https://www.pet.gov.tw/upload/pic/1793940050135.png"},
+  {kind:"貓", name:"灰灰", breed:"波斯貓（灰色）", age:"成年", gender:"母", personality:"高貴安靜，喜歡乾淨的環境", health:"已絕育；狂犬病疫苗未施打／待確認", shelter:"南投縣公立動物收容所", id:"HAAAG1151214C2", photo:"https://www.pet.gov.tw/upload/pic/1797301951636.png"},
+  {kind:"貓", name:"小斑", breed:"混種貓（虎斑色）", age:"成年", gender:"母", personality:"親切友善，喜歡靠近人", health:"已絕育；狂犬病疫苗未施打／待確認", shelter:"雲林縣流浪動物收容所", id:"115-H059C", photo:"https://www.pet.gov.tw/upload/pic/1796874071030.png"},
+  {kind:"貓", name:"芒果", breed:"混種貓（黃色）", age:"成年", gender:"公", personality:"活潑好動，食慾好", health:"已絕育；狂犬病疫苗未施打／待確認", shelter:"雲林縣流浪動物收容所", id:"115-H091D", photo:"https://www.pet.gov.tw/upload/pic/1790239498789.png"},
+  {kind:"貓", name:"白白", breed:"混種貓（白色）", age:"成年", gender:"公", personality:"溫柔乖巧，喜歡安靜角落", health:"已絕育；狂犬病疫苗未施打／待確認", shelter:"苗栗縣動物保護教育園區", id:"EAAAG1150422003", photo:"https://www.pet.gov.tw/upload/pic/1776827754152.png"},
+  {kind:"貓", name:"黑莓", breed:"混種貓（黑色）", age:"幼年", gender:"母", personality:"幼貓活潑，需要陪玩", health:"已絕育；狂犬病疫苗未施打／待確認", shelter:"雲林縣流浪動物收容所", id:"115-H031C", photo:"https://www.pet.gov.tw/upload/pic/1782976375069.png"}
+];
+
+/* 各收容所聯絡資訊（電話／地址／開放時間整理自農業部動物保護資訊網與各園區公告，2026-12-30 查詢） */
+var SHELTERS = {
+  "臺中市動物之家后里園區": {
+    phone:"04-25588024", tel:"0425588024",
+    email:"g6000@taichung.gov.tw", emailNote:"臺中市動物保護防疫處共用信箱",
+    address:"臺中市后里區堤防路370號", addressNote:"",
+    hours:"開放時間：每週一、二、四、六 13:30–16:00（最後入園 15:30）"
+  },
+  "臺中市動物之家南屯園區": {
+    phone:"04-23850949", tel:"0423850949",
+    email:"g6000@taichung.gov.tw", emailNote:"臺中市動物保護防疫處共用信箱",
+    address:"臺中市南屯區中台路601號", addressNote:"",
+    hours:"開放時間：每週一、二、四、六 13:30–16:00（最後入園 15:30）"
+  },
+  "彰化縣流浪狗中途之家臨時收容所": {
+    phone:"0972-821052", tel:"0972821052",
+    email:"", emailNote:"收容所未公開電子信箱，可用縣府線上民意信箱寫信，或直接打電話最快",
+    emailLink:"https://cmail.chcg.gov.tw/chcg_cmail/ap/01wri_a_02.aspx", emailLinkText:"彰化縣政府線上民意信箱（點此寫信）",
+    address:"臨時收容所（請先電話預約確認地點）",
+    addressNote:"彰化縣流浪狗中途之家：彰化縣員林市大峰里阿寶巷426號（入口由芬園鄉大彰路一段875巷進入走到底），電話 04-8590638",
+    hours:"開放時間：週二至週五 10:30–12:00、14:00–15:30；週六參觀認養請於週四 15:30 前電話預約"
+  },
+  "南投縣公立動物收容所": {
+    phone:"049-2225440", tel:"0492225440",
+    email:"", emailNote:"收容所未公開電子信箱，可用防治所民意信箱寫信，或直接打電話最快",
+    emailLink:"https://adcc.nantou.gov.tw/1482/02207", emailLinkText:"南投縣家畜疾病防治所民意信箱（點此寫信）",
+    address:"南投縣南投市嶺興路36-1號", addressNote:"",
+    hours:"開放時間：週二至週六 9:00–11:30、13:30–16:00（週六請來電預約）"
+  },
+  "雲林縣流浪動物收容所": {
+    phone:"05-5523300", tel:"055523300",
+    email:"adccyl00003@mail.yunlin.gov.tw", emailNote:"雲林縣動植物防疫所民意信箱",
+    address:"雲林縣斗六市雲林路二段517號",
+    addressNote:"雲林採委託代養，毛孩分散在各代養場所，請先電話確認牠在哪裡",
+    hours:"開放時間：請電話確認"
+  },
+  "苗栗縣動物保護教育園區": {
+    phone:"037-558228", tel:"037558228",
+    email:"", emailNote:"收容所未公開電子信箱，可用防疫所意見信箱寫信，或直接打電話最快",
+    emailLink:"https://animal.miaoli.gov.tw/Message.aspx?n=2178&sms=11777", emailLinkText:"苗栗縣動物保護防疫所意見信箱（點此寫信）",
+    address:"苗栗縣銅鑼鄉朝陽村6鄰朝北55-1號", addressNote:"",
+    hours:"開放時間：週二至週六 10:00–12:00、13:00–16:00"
+  }
+};
+
+var state = { kind: "全部", favOnly: false, query: "" };
+var favorites = {};   /* 本次瀏覽的收藏，以收容編號為 key */
+var favTotal = 0;
+var current = null;
+
+var grid = document.getElementById("grid");
+var emptyBox = document.getElementById("empty");
+var resultLine = document.getElementById("resultLine");
+var favCountEl = document.getElementById("favCount");
+var favToggle = document.getElementById("favToggle");
+var searchInput = document.getElementById("q");
+var dialog = document.getElementById("detail");
+var adoptDialog = document.getElementById("adoptDialog");
+
+function esc(s){
+  return String(s).replace(/[&<>"']/g, function(c){
+    return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+  });
+}
+function isFav(pet){ return !!favorites[pet.id]; }
+
+function matches(pet){
+  if (state.kind !== "全部" && pet.kind !== state.kind) return false;
+  if (state.favOnly && !isFav(pet)) return false;
+  var q = state.query.trim();
+  if (q){
+    var hay = pet.name + " " + pet.breed + " " + pet.shelter + " " + pet.id;
+    if (hay.indexOf(q) === -1) return false;
+  }
+  return true;
+}
+
+function pawSvg(size){
+  return '<svg width="'+size+'" height="'+size+'" viewBox="0 0 100 100" fill="currentColor" aria-hidden="true">' +
+    '<ellipse cx="50" cy="66" rx="24" ry="18"/><circle cx="24" cy="42" r="10"/>' +
+    '<circle cx="41" cy="30" r="10"/><circle cx="60" cy="30" r="10"/><circle cx="77" cy="42" r="10"/></svg>';
+}
+var pinSvg = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 21s-7-5.6-7-11a7 7 0 1 1 14 0c0 5.4-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>';
+
+function cardHtml(pet, idx, order){
+  var fav = isFav(pet);
+  return '<article class="card" data-idx="'+idx+'" style="animation-delay:'+Math.min(order*60,600)+'ms">' +
+    '<div class="photo">' +
+      '<span class="kind-tag">'+(pet.kind === "狗" ? "🐶 小狗" : "🐱 小貓")+'</span>' +
+      '<button type="button" class="fav-btn" data-fav="'+idx+'" aria-pressed="'+fav+'" ' +
+        'aria-label="'+(fav ? "取消收藏" : "收藏")+'「'+esc(pet.name)+'」" title="'+(fav ? "取消收藏" : "收藏")+'">'+(fav ? "♥" : "♡")+'</button>' +
+      '<img src="'+esc(pet.photo)+'" alt="'+esc(pet.name)+'的照片" loading="lazy" ' +
+        'onerror="this.parentElement.classList.add(\'noimg\')">' +
+      '<div class="fallback" aria-hidden="true">'+pawSvg(52)+
+        '<span class="fb-name">'+esc(pet.name)+'</span>' +
+        '<span class="fb-note">點開卡片看原始照片連結</span></div>' +
+    '</div>' +
+    '<div class="card-body">' +
+      '<h2>'+esc(pet.name)+'<span class="temp">暫名</span></h2>' +
+      '<p class="meta">'+esc(pet.breed)+'｜'+esc(pet.age)+'｜'+esc(pet.gender)+'</p>' +
+      '<p class="personality">'+esc(pet.personality)+'</p>' +
+      '<p class="shelter-line">'+pinSvg+'<span>'+esc(pet.shelter)+'</span></p>' +
+      '<div class="card-actions">' +
+        '<button type="button" class="adopt-btn" data-adopt="'+idx+'" ' +
+          'aria-label="我想認養「'+esc(pet.name)+'」，查看聯絡資訊">♥ 我想認養</button>' +
+        '<button type="button" class="detail-btn" data-detail="'+idx+'" ' +
+          'aria-label="查看「'+esc(pet.name)+'」的完整資料">完整資料</button>' +
+      '</div>' +
+    '</div>' +
+  '</article>';
+}
+
+function render(){
+  var shown = [];
+  PETS.forEach(function(pet, idx){ if (matches(pet)) shown.push({pet:pet, idx:idx}); });
+  grid.innerHTML = shown.map(function(s, i){ return cardHtml(s.pet, s.idx, i); }).join("");
+  grid.hidden = shown.length === 0;
+  emptyBox.hidden = shown.length !== 0;
+
+  if (shown.length === 0){
+    if (state.favOnly && favTotal === 0 && !state.query.trim()){
+      document.getElementById("emptyTitle").textContent = "還沒有收藏的動物";
+      document.getElementById("emptyText").textContent = "看到喜歡的，按卡片右上角的愛心就能收藏起來。";
+    } else {
+      document.getElementById("emptyTitle").textContent = "找不到符合的動物";
+      document.getElementById("emptyText").textContent = "換個關鍵字，或清除篩選看看全部 20 隻。";
+    }
+  }
+
+  var parts = [];
+  parts.push(state.kind === "全部" ? "全部" : (state.kind === "狗" ? "小狗" : "小貓"));
+  if (state.favOnly) parts.push("只看收藏");
+  if (state.query.trim()) parts.push("搜尋「" + state.query.trim() + "」");
+  resultLine.innerHTML = parts.join(" · ") + "：共 <strong>" + shown.length + "</strong> 隻" +
+    (favTotal ? "（已收藏 " + favTotal + " 隻）" : "");
+  favCountEl.textContent = favTotal;
+}
+
+function toggleFav(idx){
+  var pet = PETS[idx];
+  if (favorites[pet.id]){ delete favorites[pet.id]; favTotal--; }
+  else { favorites[pet.id] = true; favTotal++; }
+  render();
+  if (current === pet) syncDetailFav();
+}
+
+/* ---------- controls ---------- */
+var segButtons = document.querySelectorAll(".seg button");
+segButtons.forEach(function(btn){
+  btn.addEventListener("click", function(){
+    segButtons.forEach(function(b){ b.setAttribute("aria-pressed", b === btn ? "true" : "false"); });
+    state.kind = btn.getAttribute("data-kind");
+    render();
+  });
+});
+favToggle.addEventListener("click", function(){
+  state.favOnly = !state.favOnly;
+  favToggle.setAttribute("aria-pressed", state.favOnly ? "true" : "false");
+  render();
+});
+searchInput.addEventListener("input", function(){
+  state.query = searchInput.value;
+  render();
+});
+document.getElementById("clearBtn").addEventListener("click", function(){
+  state.kind = "全部"; state.favOnly = false; state.query = "";
+  searchInput.value = "";
+  favToggle.setAttribute("aria-pressed", "false");
+  segButtons.forEach(function(b){
+    b.setAttribute("aria-pressed", b.getAttribute("data-kind") === "全部" ? "true" : "false");
+  });
+  render();
+});
+
+/* ---------- footer contact cards ---------- */
+(function renderContact(){
+  var html = "";
+  Object.keys(SHELTERS).forEach(function(name){
+    var s = SHELTERS[name];
+    html += '<div class="contact-card"><h3>🏠 ' + esc(name) + '</h3>' +
+      '<p>📞 <a href="tel:' + esc(s.tel) + '">' + esc(s.phone) + '</a></p>' +
+      (s.email ? '<p>✉️ <a href="mailto:' + esc(s.email) + '">' + esc(s.email) + '</a></p>'
+               : (s.emailLink ? '<p>✉️ <a href="' + esc(s.emailLink) + '" target="_blank" rel="noopener">' + esc(s.emailLinkText) + '</a></p>' : '')) +
+      '<p>📍 ' + esc(s.address) + '</p>' +
+      '<p>🕐 ' + esc(s.hours.replace("開放時間：","")) + '</p></div>';
+  });
+  document.getElementById("contactGrid").innerHTML = html;
+})();
+
+/* ---------- detail dialog ---------- */
+function syncDetailFav(){
+  if (!current) return;
+  var fav = isFav(current);
+  var btn = document.getElementById("dFav");
+  btn.setAttribute("aria-pressed", fav ? "true" : "false");
+  document.getElementById("dFavText").textContent = fav ? "已收藏（點按取消）" : "收藏牠";
+}
+function openDetail(idx){
+  var pet = PETS[idx];
+  current = pet;
+  var wrap = document.getElementById("dPhotoWrap");
+  var img = document.getElementById("dPhoto");
+  wrap.classList.remove("noimg");
+  img.onerror = function(){ wrap.classList.add("noimg"); };
+  img.src = pet.photo;
+  img.alt = pet.name + "的照片";
+  document.getElementById("dFallbackName").textContent = pet.name;
+  document.getElementById("dKind").textContent = pet.kind === "狗" ? "🐶 小狗" : "🐱 小貓";
+  document.getElementById("dName").textContent = pet.name;
+  document.getElementById("dSub").textContent = "暫名 · " + pet.breed + "｜" + pet.age + "｜" + pet.gender;
+  document.getElementById("dBreed").textContent = pet.breed;
+  document.getElementById("dAge").textContent = pet.age;
+  document.getElementById("dGender").textContent = pet.gender;
+  document.getElementById("dPersonality").textContent = pet.personality;
+  document.getElementById("dHealth").textContent = pet.health;
+  document.getElementById("dShelter").textContent = pet.shelter;
+  document.getElementById("dId").textContent = pet.id;
+  document.getElementById("dPhotoLink").href = pet.photo;
+  document.getElementById("dCopied").textContent = "";
+  syncDetailFav();
+  if (typeof dialog.showModal === "function") dialog.showModal();
+  else dialog.setAttribute("open", "");
+}
+document.getElementById("dClose").addEventListener("click", function(){ dialog.close(); });
+dialog.addEventListener("click", function(e){
+  if (e.target === dialog) dialog.close();
+});
+document.getElementById("dFav").addEventListener("click", function(){
+  if (current) toggleFav(PETS.indexOf(current));
+});
+document.getElementById("dAdopt").addEventListener("click", function(){
+  if (!current) return;
+  var idx = PETS.indexOf(current);
+  dialog.close();
+  openAdopt(idx);
+});
+
+function copyId(id, noteEl){
+  function done(){ noteEl.textContent = "已複製收容編號：" + id; }
+  function fail(){ noteEl.textContent = "複製失敗，請手動記下編號：" + id; }
+  if (navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(id).then(done, fail);
+  } else {
+    var ta = document.createElement("textarea");
+    ta.value = id;
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand("copy") ? done() : fail(); }
+    catch (err){ fail(); }
+    document.body.removeChild(ta);
+  }
+}
+document.getElementById("dCopy").addEventListener("click", function(){
+  if (current) copyId(current.id, document.getElementById("dCopied"));
+});
+
+/* ---------- 「我想認養」聯絡資訊卡 ---------- */
+function burstHearts(){
+  var sheet = document.getElementById("adoptSheet");
+  sheet.querySelectorAll(".burst-heart").forEach(function(h){ h.remove(); });
+  for (var i = 0; i < 10; i++){
+    var h = document.createElement("span");
+    h.className = "burst-heart";
+    h.textContent = i % 3 === 0 ? "🐾" : "♥";
+    h.style.setProperty("--dx", (Math.random() * 260 - 130) + "px");
+    h.style.setProperty("--rot", (Math.random() * 70 - 35) + "deg");
+    h.style.animationDelay = (Math.random() * 0.35) + "s";
+    h.style.fontSize = (16 + Math.random() * 16) + "px";
+    sheet.appendChild(h);
+    (function(el){ setTimeout(function(){ el.remove(); }, 1800); })(h);
+  }
+}
+function openAdopt(idx){
+  var pet = PETS[idx];
+  current = pet;
+  var s = SHELTERS[pet.shelter] || {};
+  document.getElementById("aWho").textContent = pet.name;
+  document.getElementById("aWhoSub").textContent =
+    (pet.kind === "狗" ? "🐶 小狗" : "🐱 小貓") + " · " + pet.breed + "｜" + pet.age + "｜" + pet.gender + "（暫名）";
+  document.getElementById("aShelter").textContent = pet.shelter;
+  document.getElementById("aHours").textContent = s.hours || "";
+  var phoneEl = document.getElementById("aPhone");
+  phoneEl.textContent = s.phone || "請洽收容所";
+  phoneEl.href = s.tel ? "tel:" + s.tel : "#";
+  document.getElementById("aCall").href = s.tel ? "tel:" + s.tel : "#";
+  var emailEl = document.getElementById("aEmail");
+  if (s.email){
+    emailEl.innerHTML = '<a href="mailto:' + esc(s.email) + '">' + esc(s.email) + '</a>';
+  } else if (s.emailLink){
+    emailEl.innerHTML = '<a href="' + esc(s.emailLink) + '" target="_blank" rel="noopener">' + esc(s.emailLinkText) + ' ↗</a>';
+  } else {
+    emailEl.textContent = "未公開";
+  }
+  document.getElementById("aEmailNote").textContent = s.emailNote || "";
+  document.getElementById("aAddress").textContent = s.address || pet.shelter;
+  document.getElementById("aAddressNote").textContent = s.addressNote || "";
+  document.getElementById("aId").textContent = pet.id;
+  document.getElementById("aCopied").textContent = "";
+  if (typeof adoptDialog.showModal === "function") adoptDialog.showModal();
+  else adoptDialog.setAttribute("open", "");
+  burstHearts();
+}
+document.getElementById("aClose").addEventListener("click", function(){ adoptDialog.close(); });
+adoptDialog.addEventListener("click", function(e){
+  if (e.target === adoptDialog) adoptDialog.close();
+});
+document.getElementById("aCopy").addEventListener("click", function(){
+  if (current) copyId(current.id, document.getElementById("aCopied"));
+});
+document.getElementById("aProcess").addEventListener("click", function(){
+  adoptDialog.close();
+});
+
+/* card clicks: adopt button, favorite, detail, or anywhere on the card */
+grid.addEventListener("click", function(e){
+  var adoptBtn = e.target.closest("[data-adopt]");
+  if (adoptBtn){ openAdopt(Number(adoptBtn.getAttribute("data-adopt"))); return; }
+  var favBtn = e.target.closest("[data-fav]");
+  if (favBtn){ toggleFav(Number(favBtn.getAttribute("data-fav"))); return; }
+  var detailBtn = e.target.closest("[data-detail]");
+  if (detailBtn){ openDetail(Number(detailBtn.getAttribute("data-detail"))); return; }
+  var card = e.target.closest(".card");
+  if (card) openDetail(Number(card.getAttribute("data-idx")));
+});
+
+/* ---------- page routing: 首頁 / 志工招募 / 認養流程 ---------- */
+var VIEWS = { home: "view-home", volunteer: "view-volunteer", process: "view-process" };
+function showView(name, anchorId){
+  Object.keys(VIEWS).forEach(function(key){
+    var el = document.getElementById(VIEWS[key]);
+    var active = key === name;
+    el.hidden = !active;
+    if (active){
+      el.classList.remove("view-enter");
+      void el.offsetWidth; /* restart entrance animation */
+      el.classList.add("view-enter");
+    }
+  });
+  document.querySelectorAll("[data-nav]").forEach(function(a){
+    if (a.getAttribute("data-nav") === name) a.setAttribute("aria-current", "page");
+    else a.removeAttribute("aria-current");
+  });
+  if (anchorId){
+    var target = document.getElementById(anchorId);
+    if (target){
+      setTimeout(function(){ target.scrollIntoView({behavior:"smooth", block:"start"}); }, 30);
+      return;
+    }
+  }
+  window.scrollTo({top:0, behavior:"auto"});
+}
+function route(){
+  var hash = (location.hash || "#home").replace("#", "");
+  if (VIEWS[hash]) showView(hash);
+  else if (hash === "prep" || hash === "pets") showView("home", hash);
+  else if (hash === "contact"){
+    /* footer is shared by all pages: keep current view, just scroll there */
+    var footer = document.getElementById("contact");
+    if (footer) footer.scrollIntoView({behavior:"smooth", block:"start"});
+  }
+  else showView("home");
+}
+window.addEventListener("hashchange", route);
+
+render();
+route();
+</script>
+</body>
+</html>
